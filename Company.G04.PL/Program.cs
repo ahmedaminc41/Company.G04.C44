@@ -1,3 +1,8 @@
+using Company.G04.BLL.Interfaces;
+using Company.G04.BLL.Repositories;
+using Company.G04.DAL.Data.Contexts;
+using Microsoft.EntityFrameworkCore;
+
 namespace Company.G04.PL
 {
     public class Program
@@ -8,6 +13,16 @@ namespace Company.G04.PL
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();// Register Built-in MVC Service
+
+            builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+            //builder.Services.AddTransient<>();
+            //builder.Services.AddSingleton<>();
+
+            builder.Services.AddDbContext<CompanyDbContext>(options =>
+            {
+                //options.UseSqlServer(builder.Configuration["ConnectionStrings:DefaultConnection"]);
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
 
             var app = builder.Build();
 
